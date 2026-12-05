@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package hai704i.hotel.v1;
+option java_package = "hai704i.hotel.contrat.v1";
+option java_multiple_files = true;
+
+service HotelService {
+  rpc RechercherOffres(RechercherOffresRequete) returns (RechercherOffresReponse);
+  rpc ConsulterOffre(ConsulterOffreRequete) returns (ConsulterOffreReponse);
+  rpc RecupererPhoto(RecupererPhotoRequete) returns (RecupererPhotoReponse);
+  rpc Reserver(ReserverRequete) returns (ReserverReponse);
+}
+
+message Sejour {
+  string arrivee = 1;
+  string depart = 2;
+  int32 personnes = 3;
+}
+message Adresse {
+  string pays = 1;
+  string ville = 2;
+  string rue = 3;
+  string numero = 4;
+}
+message Hotel {
+  string id = 1;
+  string nom = 2;
+  Adresse adresse = 3;
+  int32 etoiles = 4;
+}
+message Offre {
+  string id = 1;
+  Hotel hotel = 2;
+  string type_chambre = 3;
+  int32 nombre_lits = 4;
+  int64 prix_total_centimes = 5;
+}
+
+message RechercherOffresRequete {
+  Sejour sejour = 1;
+  optional int64 prix_maximal_centimes = 2;
+}
+message RechercherOffresReponse { repeated Offre offres = 1; }
+
+message ConsulterOffreRequete {
+  string offre_id = 1;
+  Sejour sejour = 2;
+}
+message ConsulterOffreReponse { Offre offre = 1; }
+
+message RecupererPhotoRequete { string offre_id = 1; }
+message RecupererPhotoReponse {
+  bytes contenu = 1;
+  string type_media = 2;
+}
+
+message ReserverRequete {
+  string offre_id = 1;
+  Sejour sejour = 2;
+  string nom = 3;
+  string prenom = 4;
+  string cle_rejeu = 5;
+}
+message ReserverReponse {
+  string reference = 1;
+  bool rejeu = 2;
+}
